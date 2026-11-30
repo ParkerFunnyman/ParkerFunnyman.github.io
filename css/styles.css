@@ -222,6 +222,10 @@ section {
     font-style: italic;
 }
 
+.paragraph-link{
+    text-decoration: underline;
+}
+
 footer {
     text-align: center;
 }
