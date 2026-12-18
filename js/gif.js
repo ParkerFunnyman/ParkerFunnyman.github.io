@@ -1,13 +1,23 @@
 const projects = document.querySelectorAll(".project a img")
 
-projects.forEach((project) =>
-{
-    project.addEventListener("mouseenter",() => {
-        project.setAttribute("src", "assets/gifs/funny.gif")
+projects.forEach((project) => {
+    const originalPath = project.getAttribute("src");
+    const imagename = project.getAttribute("src").slice(14, -4);
+    const pngpath = `assets/images/${imagename}.png`;
+    const gifpath = `assets/gifs/${imagename}.gif`
+    const fallback = "assets/gifs/funny.gif";
+
+    project.addEventListener("error", () => {
+        if (project.getAttribute("src") != fallback){
+            project.setAttribute("src", fallback);
+        }
+    })
+    project.addEventListener("mouseenter", () => {
+        project.setAttribute("src", gifpath);
     });
 
     project.addEventListener("mouseleave", () => {
-        //console.log(project.getAttribute("src").slice(-3));
+        project.setAttribute("src", originalPath);
     })
 }
 )
