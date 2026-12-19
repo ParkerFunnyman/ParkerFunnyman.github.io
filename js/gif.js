@@ -4,11 +4,11 @@ projects.forEach((project) => {
     const originalPath = project.getAttribute("src");
     const imagename = project.getAttribute("src").slice(14, -4);
     const gifpath = `assets/gifs/${imagename}.gif`
-    const fallback = "assets/gifs/funny.gif";
+    const fallback = "assets/gifs/funny.gif"; //Use for testing
 
     project.addEventListener("error", () => {
-        if (project.getAttribute("src") != fallback){
-            project.setAttribute("src", fallback);
+        if (project.getAttribute("src") != originalPath){
+            project.setAttribute("src", originalPath);
         }
     })
     project.addEventListener("mouseenter", () => {
